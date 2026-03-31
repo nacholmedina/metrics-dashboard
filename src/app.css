@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--color-primary: #1B2A4A;
+		--color-gold: #C5A55A;
+		--color-success: #2D8B6F;
+		--color-warning: #D4943A;
+		--color-danger: #B85450;
+		--bg-page: #F8F6F3;
+		--bg-card: #ffffff;
+		--border-card: #d9e0ed;
+		--text-heading: #1B2A4A;
+		--text-body: #5c7ab0;
+		--text-muted: #8da2c9;
+	}
+
+	html.dark {
+		--bg-page: #0F1829;
+		--bg-card: #142038;
+		--border-card: rgba(45, 74, 122, 0.3);
+		--text-heading: #F8F6F3;
+		--text-body: #b3c1db;
+		--text-muted: #5c7ab0;
+	}
+
+	body {
+		font-family: 'Lato', sans-serif;
+		background-color: var(--bg-page);
+		color: var(--text-body);
+		transition: background-color 0.3s, color 0.3s;
+	}
+
+	h1, h2, h3, h4, h5, h6 {
+		font-family: 'Montserrat', sans-serif;
+		color: var(--text-heading);
+	}
+}
+
+@layer components {
+	.card {
+		background-color: var(--bg-card);
+		border: 1px solid var(--border-card);
+		border-radius: 0.75rem;
+		transition: background-color 0.3s, border-color 0.3s;
+	}
+
+	.page-bg {
+		background-color: var(--bg-page);
+		transition: background-color 0.3s;
+	}
+
+	.text-heading {
+		color: var(--text-heading);
+	}
+
+	.text-body-theme {
+		color: var(--text-body);
+	}
+
+	.text-muted-theme {
+		color: var(--text-muted);
+	}
+}
+
+@layer utilities {
+	.gradient-navy {
+		background: linear-gradient(135deg, #1B2A4A 0%, #2D4A7A 100%);
+	}
+
+	.gradient-navy-gold {
+		background: linear-gradient(135deg, #1B2A4A 0%, #2D4A7A 60%, #C5A55A 100%);
+	}
+
+	.gradient-gold {
+		background: linear-gradient(135deg, #C5A55A 0%, #D4BE74 100%);
+	}
+
+	.gradient-success {
+		background: linear-gradient(135deg, #2D8B6F 0%, #3BA888 100%);
+	}
+
+	.gradient-warning {
+		background: linear-gradient(135deg, #D4943A 0%, #E0AD5C 100%);
+	}
+
+	.gradient-danger {
+		background: linear-gradient(135deg, #B85450 0%, #D07370 100%);
+	}
+}
+
+/* Smooth animations */
+@keyframes countUp {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-count-up {
+	animation: countUp 0.6s ease-out;
+}
+
+/* Skeleton loader */
+@keyframes shimmer {
+	0% {
+		background-position: -1000px 0;
+	}
+	100% {
+		background-position: 1000px 0;
+	}
+}
+
+.skeleton {
+	background: linear-gradient(
+		90deg,
+		#ede9e3 25%,
+		#e0dbd3 50%,
+		#ede9e3 75%
+	);
+	background-size: 1000px 100%;
+	animation: shimmer 2s infinite;
+}
+
+html.dark .skeleton {
+	background: linear-gradient(
+		90deg,
+		#142038 25%,
+		#1B2A4A 50%,
+		#142038 75%
+	);
+	background-size: 1000px 100%;
+}

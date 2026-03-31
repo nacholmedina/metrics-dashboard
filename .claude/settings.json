@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.thesiscapital.com)",
+      "WebFetch(domain:assets-global.website-files.com)",
+      "Bash(npm run dev)"
+    ]
+  }
+}
